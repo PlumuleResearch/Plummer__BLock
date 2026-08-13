@@ -1,0 +1,13 @@
+numpy
+pandas
+scipy
+scikit-learn
+xgboost
+matplotlib
+pyarrow
+joblib
+faker
+streamlit
+plotly
+pytest
+pyyaml

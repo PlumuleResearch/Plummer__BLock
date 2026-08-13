@@ -1,0 +1,132 @@
+# =============================================================================
+# PLUMULE VIBINSIGHT(TM)  --  PROJECT CONFIGURATION
+# =============================================================================
+# Single source of truth for machine parameters, acquisition settings and
+# engineering thresholds. Every module reads from here instead of hard-coding
+# numbers, so the whole pipeline is reconfigured by editing this file only.
+#
+# STATUS KEY used throughout this project's outputs:
+#   ENGINEERING_PRIOR   -> derived from GA drawing / nameplate, not yet
+#                           confirmed by direct tachometer measurement
+#   SYNTHETIC ASSUMPTION -> value invented for the synthetic demonstration,
+#                           physically reasonable but NOT a real plant value
+#   UNKNOWN / TO BE MEASURED -> real plant value not yet available
+# =============================================================================
+
+project:
+  name: "PLUMULE VIBINSIGHT"
+  client: "Indian Metals and Ferro Alloys Limited (IMFA), Cuttack, Odisha"
+  application: "Bucket elevator head-shaft Plummer block condition monitoring"
+  contractor: "Plumule Research LLP"
+  run_profile: "ONE_DAY_DEMO"   # ONE_DAY_DEMO | FAST_DEMO | ENGINEERING_SIMULATION
+  random_seed: 20260811
+
+# -----------------------------------------------------------------------------
+# REAL DATA CONTRACT (what will actually arrive from the plant)
+# -----------------------------------------------------------------------------
+# Confirmed by the user: the deployed system will only provide RPM,
+# Temperature and 3-axis (X/Y/Z) raw acceleration per measurement. No
+# tachometer/encoder, no platform/structural reference channel, and no
+# confirmed bearing geometry exist today. The pipeline is written against
+# this reduced real contract; anything richer (order tracking, coherence
+# analysis, real BPFO/BPFI) is explicitly labelled and deferred.
+real_data_contract:
+  channels: [Ax_g, Ay_g, Az_g]
+  context: [RPM, Temperature_C]
+  tachometer_available: false          # UNKNOWN / TO BE MEASURED
+  platform_reference_available: false  # UNKNOWN / TO BE MEASURED
+  bearing_geometry_confirmed: false    # UNKNOWN / TO BE MEASURED
+
+# -----------------------------------------------------------------------------
+# MACHINE KINEMATICS  (from GA drawing - ENGINEERING_PRIOR)
+# -----------------------------------------------------------------------------
+machine:
+  motor_power_kw: 37                # ENGINEERING_PRIOR
+  motor_speed_rpm: 1441             # ENGINEERING_PRIOR
+  gearbox_ratio: 52.1                # ENGINEERING_PRIOR
+  belt_speed_m_s: 1.1                 # ENGINEERING_PRIOR
+  head_wheel_pcd_mm: 761              # ENGINEERING_PRIOR
+  # head_shaft_rpm = motor_speed_rpm / gearbox_ratio  ~= 27.66 rpm
+  # fr = head_shaft_rpm / 60                          ~= 0.461 Hz
+  head_shaft_rpm_nominal: 27.66       # ENGINEERING_PRIOR - to be replaced by
+                                       # verified tachometer/RPM feed data
+  assets: ["PB-01", "PB-02", "PB-03"]
+
+# -----------------------------------------------------------------------------
+# SYNTHETIC BEARING GEOMETRY  (SYNTHETIC ASSUMPTION - real geometry unknown)
+# -----------------------------------------------------------------------------
+synthetic_bearing_geometry:
+  status: "SYNTHETIC_BEARING_GEOMETRY"
+  bearing_model: "SYNTHETIC-SPHERICAL-ROLLER (illustrative only)"
+  number_of_rolling_elements_Nb: 14
+  rolling_element_diameter_d_mm: 22
+  pitch_diameter_D_mm: 125
+  contact_angle_theta_deg: 0
+
+# -----------------------------------------------------------------------------
+# ACQUISITION SETTINGS
+# -----------------------------------------------------------------------------
+# Low-speed requirement: fr ~ 0.461 Hz => a record needs >= target_revolutions
+# to give any credible 1X/2X/order picture.
+#   duration_required_s = target_revolutions * 60 / RPM
+#   at 27.66 rpm, 30 revs => ~65 s.  We use 75 s for margin.
+acquisition:
+  target_min_revolutions: 30
+  sampling_rate_hz: 4096
+  record_duration_s: 75
+  insufficient_revolutions_warning_below: 30
+
+# -----------------------------------------------------------------------------
+# ONE-DAY DEMO SCHEDULE
+# -----------------------------------------------------------------------------
+one_day_demo:
+  date: "2026-08-10"
+  sessions_per_asset: 8
+  session_interval_hours: 3           # 00:00, 03:00, ... 21:00
+  start_hour: 0
+
+# -----------------------------------------------------------------------------
+# ISO APPLICABILITY
+# -----------------------------------------------------------------------------
+# The head shaft (~27.7 rpm) is well below the operating-speed range covered
+# by ISO 20816-3's numerical zone tables. No blind ISO Green/Yellow/Red
+# zone is applied. See reports/research_basis.md.
+iso:
+  applicability_status: "CONTEXT_ONLY"
+
+# -----------------------------------------------------------------------------
+# FEATURE / BAND DEFINITIONS (documented, not arbitrary)
+# -----------------------------------------------------------------------------
+# Bands are derived from the synthetic simulation's own known components:
+#   - low band   : shaft order region (up to ~5X, covers 1X..3X harmonics
+#                  used for imbalance/misalignment/looseness evidence)
+#   - mid band   : broadband mechanical/looseness content
+#   - high band  : bearing-impact resonance carrier region (envelope band)
+frequency_bands_hz:
+  low_band: [0.0, 5.0]
+  mid_band: [5.0, 200.0]
+  high_band: [200.0, 2048.0]
+envelope_resonance_band_hz: [700.0, 1300.0]
+
+# -----------------------------------------------------------------------------
+# HEALTH ASSESSMENT THRESHOLDS (SIMULATION-ONLY CALIBRATION)
+# -----------------------------------------------------------------------------
+# Calibrated against the synthetic healthy/faulty population generated in
+# this project. MUST be recalibrated against real plant baseline +
+# maintenance evidence before being used operationally.
+health_thresholds:
+  status: "SYNTHETIC CALIBRATION ONLY"
+  observe_anomaly_percentile: 80
+  warning_anomaly_percentile: 92
+  high_priority_anomaly_percentile: 98
+  observe_baseline_pct_change: 25
+  warning_baseline_pct_change: 60
+  high_priority_baseline_pct_change: 120
+  temperature_rise_warning_c: 8       # unverified guess. NOTE: an externally-sourced
+                                       # rule ("5 degC within 10 min") converts to 30
+                                       # degC/hr -- nearly 4x this value, ALSO unverified.
+                                       # Neither number is validated; do not treat either
+                                       # as authoritative. First candidate for
+                                       # auto_calibration.py to override once real
+                                       # temperature history accumulates.
+  temperature_rise_high_priority_c: 15

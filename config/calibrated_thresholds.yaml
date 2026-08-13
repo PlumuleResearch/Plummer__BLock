@@ -1,0 +1,292 @@
+status: CALIBRATED_FROM_REAL_DATA -- REVIEW BEFORE USE
+generated_by: src/baseline/threshold_calibration.py
+baseline_pct_change_thresholds:
+  RMS_Resultant:
+    n_samples: 7
+    fa_rates_used:
+      observe: 0.1
+      warning: 0.025
+      high_priority: 0.005
+    observe: null
+    observe_status: 'REFUSED: only 7 samples, need >=15 for a reliable 90.0th percentile
+      estimate'
+    warning: null
+    warning_status: 'REFUSED: only 7 samples, need >=40 for a reliable 97.5th percentile
+      estimate'
+    high_priority: null
+    high_priority_status: 'REFUSED: only 7 samples, need >=200 for a reliable 99.5th
+      percentile estimate'
+  X_RMS:
+    n_samples: 7
+    fa_rates_used:
+      observe: 0.1
+      warning: 0.025
+      high_priority: 0.005
+    observe: null
+    observe_status: 'REFUSED: only 7 samples, need >=15 for a reliable 90.0th percentile
+      estimate'
+    warning: null
+    warning_status: 'REFUSED: only 7 samples, need >=40 for a reliable 97.5th percentile
+      estimate'
+    high_priority: null
+    high_priority_status: 'REFUSED: only 7 samples, need >=200 for a reliable 99.5th
+      percentile estimate'
+  Y_RMS:
+    n_samples: 7
+    fa_rates_used:
+      observe: 0.1
+      warning: 0.025
+      high_priority: 0.005
+    observe: null
+    observe_status: 'REFUSED: only 7 samples, need >=15 for a reliable 90.0th percentile
+      estimate'
+    warning: null
+    warning_status: 'REFUSED: only 7 samples, need >=40 for a reliable 97.5th percentile
+      estimate'
+    high_priority: null
+    high_priority_status: 'REFUSED: only 7 samples, need >=200 for a reliable 99.5th
+      percentile estimate'
+  Z_RMS:
+    n_samples: 7
+    fa_rates_used:
+      observe: 0.1
+      warning: 0.025
+      high_priority: 0.005
+    observe: null
+    observe_status: 'REFUSED: only 7 samples, need >=15 for a reliable 90.0th percentile
+      estimate'
+    warning: null
+    warning_status: 'REFUSED: only 7 samples, need >=40 for a reliable 97.5th percentile
+      estimate'
+    high_priority: null
+    high_priority_status: 'REFUSED: only 7 samples, need >=200 for a reliable 99.5th
+      percentile estimate'
+  X_Kurtosis:
+    n_samples: 7
+    fa_rates_used:
+      observe: 0.1
+      warning: 0.025
+      high_priority: 0.005
+    observe: null
+    observe_status: 'REFUSED: only 7 samples, need >=15 for a reliable 90.0th percentile
+      estimate'
+    warning: null
+    warning_status: 'REFUSED: only 7 samples, need >=40 for a reliable 97.5th percentile
+      estimate'
+    high_priority: null
+    high_priority_status: 'REFUSED: only 7 samples, need >=200 for a reliable 99.5th
+      percentile estimate'
+  Y_Kurtosis:
+    n_samples: 7
+    fa_rates_used:
+      observe: 0.1
+      warning: 0.025
+      high_priority: 0.005
+    observe: null
+    observe_status: 'REFUSED: only 7 samples, need >=15 for a reliable 90.0th percentile
+      estimate'
+    warning: null
+    warning_status: 'REFUSED: only 7 samples, need >=40 for a reliable 97.5th percentile
+      estimate'
+    high_priority: null
+    high_priority_status: 'REFUSED: only 7 samples, need >=200 for a reliable 99.5th
+      percentile estimate'
+  X_CrestFactor:
+    n_samples: 7
+    fa_rates_used:
+      observe: 0.1
+      warning: 0.025
+      high_priority: 0.005
+    observe: null
+    observe_status: 'REFUSED: only 7 samples, need >=15 for a reliable 90.0th percentile
+      estimate'
+    warning: null
+    warning_status: 'REFUSED: only 7 samples, need >=40 for a reliable 97.5th percentile
+      estimate'
+    high_priority: null
+    high_priority_status: 'REFUSED: only 7 samples, need >=200 for a reliable 99.5th
+      percentile estimate'
+  X_1X_Amplitude_g:
+    n_samples: 7
+    fa_rates_used:
+      observe: 0.1
+      warning: 0.025
+      high_priority: 0.005
+    observe: null
+    observe_status: 'REFUSED: only 7 samples, need >=15 for a reliable 90.0th percentile
+      estimate'
+    warning: null
+    warning_status: 'REFUSED: only 7 samples, need >=40 for a reliable 97.5th percentile
+      estimate'
+    high_priority: null
+    high_priority_status: 'REFUSED: only 7 samples, need >=200 for a reliable 99.5th
+      percentile estimate'
+  Y_1X_Amplitude_g:
+    n_samples: 7
+    fa_rates_used:
+      observe: 0.1
+      warning: 0.025
+      high_priority: 0.005
+    observe: null
+    observe_status: 'REFUSED: only 7 samples, need >=15 for a reliable 90.0th percentile
+      estimate'
+    warning: null
+    warning_status: 'REFUSED: only 7 samples, need >=40 for a reliable 97.5th percentile
+      estimate'
+    high_priority: null
+    high_priority_status: 'REFUSED: only 7 samples, need >=200 for a reliable 99.5th
+      percentile estimate'
+  X_2X_Amplitude_g:
+    n_samples: 7
+    fa_rates_used:
+      observe: 0.1
+      warning: 0.025
+      high_priority: 0.005
+    observe: null
+    observe_status: 'REFUSED: only 7 samples, need >=15 for a reliable 90.0th percentile
+      estimate'
+    warning: null
+    warning_status: 'REFUSED: only 7 samples, need >=40 for a reliable 97.5th percentile
+      estimate'
+    high_priority: null
+    high_priority_status: 'REFUSED: only 7 samples, need >=200 for a reliable 99.5th
+      percentile estimate'
+  Y_2X_Amplitude_g:
+    n_samples: 7
+    fa_rates_used:
+      observe: 0.1
+      warning: 0.025
+      high_priority: 0.005
+    observe: null
+    observe_status: 'REFUSED: only 7 samples, need >=15 for a reliable 90.0th percentile
+      estimate'
+    warning: null
+    warning_status: 'REFUSED: only 7 samples, need >=40 for a reliable 97.5th percentile
+      estimate'
+    high_priority: null
+    high_priority_status: 'REFUSED: only 7 samples, need >=200 for a reliable 99.5th
+      percentile estimate'
+  Envelope_RMS_Max:
+    n_samples: 7
+    fa_rates_used:
+      observe: 0.1
+      warning: 0.025
+      high_priority: 0.005
+    observe: null
+    observe_status: 'REFUSED: only 7 samples, need >=15 for a reliable 90.0th percentile
+      estimate'
+    warning: null
+    warning_status: 'REFUSED: only 7 samples, need >=40 for a reliable 97.5th percentile
+      estimate'
+    high_priority: null
+    high_priority_status: 'REFUSED: only 7 samples, need >=200 for a reliable 99.5th
+      percentile estimate'
+  Envelope_Kurtosis_Max:
+    n_samples: 7
+    fa_rates_used:
+      observe: 0.1
+      warning: 0.025
+      high_priority: 0.005
+    observe: null
+    observe_status: 'REFUSED: only 7 samples, need >=15 for a reliable 90.0th percentile
+      estimate'
+    warning: null
+    warning_status: 'REFUSED: only 7 samples, need >=40 for a reliable 97.5th percentile
+      estimate'
+    high_priority: null
+    high_priority_status: 'REFUSED: only 7 samples, need >=200 for a reliable 99.5th
+      percentile estimate'
+  X_BPFO_Amp:
+    n_samples: 7
+    fa_rates_used:
+      observe: 0.1
+      warning: 0.025
+      high_priority: 0.005
+    observe: null
+    observe_status: 'REFUSED: only 7 samples, need >=15 for a reliable 90.0th percentile
+      estimate'
+    warning: null
+    warning_status: 'REFUSED: only 7 samples, need >=40 for a reliable 97.5th percentile
+      estimate'
+    high_priority: null
+    high_priority_status: 'REFUSED: only 7 samples, need >=200 for a reliable 99.5th
+      percentile estimate'
+  Y_BPFO_Amp:
+    n_samples: 7
+    fa_rates_used:
+      observe: 0.1
+      warning: 0.025
+      high_priority: 0.005
+    observe: null
+    observe_status: 'REFUSED: only 7 samples, need >=15 for a reliable 90.0th percentile
+      estimate'
+    warning: null
+    warning_status: 'REFUSED: only 7 samples, need >=40 for a reliable 97.5th percentile
+      estimate'
+    high_priority: null
+    high_priority_status: 'REFUSED: only 7 samples, need >=200 for a reliable 99.5th
+      percentile estimate'
+  X_BPFI_Amp:
+    n_samples: 7
+    fa_rates_used:
+      observe: 0.1
+      warning: 0.025
+      high_priority: 0.005
+    observe: null
+    observe_status: 'REFUSED: only 7 samples, need >=15 for a reliable 90.0th percentile
+      estimate'
+    warning: null
+    warning_status: 'REFUSED: only 7 samples, need >=40 for a reliable 97.5th percentile
+      estimate'
+    high_priority: null
+    high_priority_status: 'REFUSED: only 7 samples, need >=200 for a reliable 99.5th
+      percentile estimate'
+  Y_BPFI_Amp:
+    n_samples: 7
+    fa_rates_used:
+      observe: 0.1
+      warning: 0.025
+      high_priority: 0.005
+    observe: null
+    observe_status: 'REFUSED: only 7 samples, need >=15 for a reliable 90.0th percentile
+      estimate'
+    warning: null
+    warning_status: 'REFUSED: only 7 samples, need >=40 for a reliable 97.5th percentile
+      estimate'
+    high_priority: null
+    high_priority_status: 'REFUSED: only 7 samples, need >=200 for a reliable 99.5th
+      percentile estimate'
+  Bearing_Temperature_C:
+    n_samples: 7
+    fa_rates_used:
+      observe: 0.1
+      warning: 0.025
+      high_priority: 0.005
+    observe: null
+    observe_status: 'REFUSED: only 7 samples, need >=15 for a reliable 90.0th percentile
+      estimate'
+    warning: null
+    warning_status: 'REFUSED: only 7 samples, need >=40 for a reliable 97.5th percentile
+      estimate'
+    high_priority: null
+    high_priority_status: 'REFUSED: only 7 samples, need >=200 for a reliable 99.5th
+      percentile estimate'
+diagnostic_evidence_thresholds:
+  radial_1x:
+    threshold_pct: null
+    status: 'REFUSED: only 7 samples'
+  radial_2x:
+    threshold_pct: null
+    status: 'REFUSED: only 7 samples'
+  axial_rms:
+    threshold_pct: null
+    status: 'REFUSED: only 7 samples'
+  envelope:
+    threshold_pct: null
+    status: 'REFUSED: only 7 samples'
+  kurtosis:
+    threshold: null
+    status: 'REFUSED: only 7 samples'
+  crest_factor:
+    threshold: null
+    status: 'REFUSED: only 7 samples'
